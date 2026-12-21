@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Glasshouse at Midnight — an escape room</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="The Glasshouse at Midnight escape room">
+  <svg id="room-scene" viewBox="0 0 1280 720" role="img" aria-label="A moonlit glasshouse: four night-blooming plants, a keypad cabinet, a brass moon dial and a bolted iron door with three locks">
+    <defs>
+      <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#07182b"/><stop offset=".55" stop-color="#0d2f3a"/><stop offset="1" stop-color="#123f33"/>
+      </linearGradient>
+      <radialGradient id="moon-glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff6d8"/><stop offset=".55" stop-color="#f4e3ac"/><stop offset="1" stop-color="#f4e3ac" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="lantern-glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ffd98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="bloom-glow" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#ff9de2"/><stop offset=".6" stop-color="#be185d"/><stop offset="1" stop-color="#be185d" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f6d488"/><stop offset=".5" stop-color="#c9962e"/><stop offset="1" stop-color="#8a5f14"/>
+      </linearGradient>
+      <linearGradient id="iron-door" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#2b3a42"/><stop offset=".5" stop-color="#43565f"/><stop offset="1" stop-color="#22313a"/>
+      </linearGradient>
+      <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe9b0"/><stop offset=".6" stop-color="#ffb36b"/><stop offset="1" stop-color="#ff8c5a"/>
+      </linearGradient>
+      <linearGradient id="stone-floor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#33524a"/><stop offset="1" stop-color="#16281f"/>
+      </linearGradient>
+      <linearGradient id="leaf-green" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2e8b6e"/><stop offset="1" stop-color="#14532d"/>
+      </linearGradient>
+      <g id="night-bloom">
+        <circle r="21" fill="url(#bloom-glow)"/>
+        <g fill="#ff6fc5" stroke="#ffd3ee" stroke-width="1.6">
+          <ellipse cx="0" cy="-10" rx="6" ry="10"/><ellipse cx="9.5" cy="-3" rx="6" ry="10" transform="rotate(72 9.5 -3)"/>
+          <ellipse cx="6" cy="8" rx="6" ry="10" transform="rotate(144 6 8)"/><ellipse cx="-6" cy="8" rx="6" ry="10" transform="rotate(216 -6 8)"/>
+          <ellipse cx="-9.5" cy="-3" rx="6" ry="10" transform="rotate(288 -9.5 -3)"/>
+        </g>
+        <circle r="4.5" fill="#ffe66d"/>
+      </g>
+      <g id="big-leaf">
+        <path d="M0 0 C -34 -46 -30 -104 0 -142 C 30 -104 34 -46 0 0Z" fill="url(#leaf-green)" stroke="#0b3524" stroke-width="2"/>
+        <path d="M0 -6 L0 -134" stroke="#7fd6a8" stroke-width="2.4" opacity=".65"/>
+      </g>
+      <g id="terracotta-pot">
+        <path d="M-52 0 L52 0 L40 74 L-40 74Z" fill="#9a4a2f" stroke="#5f2a18" stroke-width="3"/>
+        <rect x="-58" y="-14" width="116" height="18" rx="5" fill="#b85c38" stroke="#5f2a18" stroke-width="3"/>
+        <path d="M-44 26 L44 26" stroke="#7c3a22" stroke-width="5"/>
+      </g>
+    </defs>
+
+    <rect width="1280" height="720" fill="url(#night-sky)"/>
+    <g id="stars" fill="#d9f2ff">
+      <circle cx="90" cy="80" r="2.4"/><circle cx="250" cy="60" r="1.8"/><circle cx="620" cy="70" r="2.2"/><circle cx="760" cy="110" r="1.7"/>
+      <circle cx="1010" cy="66" r="2.3"/><circle cx="1180" cy="96" r="1.8"/><circle cx="420" cy="96" r="1.6"/><circle cx="880" cy="52" r="1.9"/>
+    </g>
+    <circle cx="478" cy="112" r="86" fill="url(#moon-glow)"/>
+    <circle cx="478" cy="112" r="40" fill="#fdf3c9"/>
+    <circle cx="462" cy="100" r="8" fill="#e8d69a"/><circle cx="492" cy="126" r="6" fill="#e8d69a"/>
+
+    <g id="glass-dome" fill="none" stroke="#9fd8c9" stroke-width="3" opacity=".5">
+      <path d="M-40 640 Q640 -260 1320 640"/>
+      <path d="M120 640 Q640 -140 1160 640"/>
+      <path d="M300 640 Q640 -40 980 640"/>
+      <path d="M0 300 Q640 190 1280 300"/>
+      <path d="M0 470 Q640 380 1280 470"/>
+      <line x1="640" y1="24" x2="640" y2="640"/>
+    </g>
+
+    <g id="rose-window">
+      <circle cx="330" cy="238" r="104" fill="#0a2233" stroke="url(#brass)" stroke-width="10"/>
+      <g opacity=".92">
+        <path d="M330 238 L330 140 A98 98 0 0 1 399 169Z" fill="#5b21b6"/>
+        <path d="M330 238 L399 169 A98 98 0 0 1 428 238Z" fill="#0f766e"/>
+        <path d="M330 238 L428 238 A98 98 0 0 1 399 307Z" fill="#be185d"/>
+        <path d="M330 238 L399 307 A98 98 0 0 1 330 336Z" fill="#b45309"/>
+        <path d="M330 238 L330 336 A98 98 0 0 1 261 307Z" fill="#1d4ed8"/>
+        <path d="M330 238 L261 307 A98 98 0 0 1 232 238Z" fill="#15803d"/>
+        <path d="M330 238 L232 238 A98 98 0 0 1 261 169Z" fill="#9d174d"/>
+        <path d="M330 238 L261 169 A98 98 0 0 1 330 140Z" fill="#155e75"/>
+      </g>
+      <g stroke="#0a2233" stroke-width="5"><line x1="330" y1="140" x2="330" y2="336"/><line x1="232" y1="238" x2="428" y2="238"/><line x1="261" y1="169" x2="399" y2="307"/><line x1="399" y1="169" x2="261" y2="307"/></g><circle cx="330" cy="238" r="64" fill="none" stroke="#0a2233" stroke-width="5"/><circle cx="330" cy="238" r="30" fill="#fde68a" stroke="#92600f" stroke-width="5"/>
+      <circle cx="330" cy="238" r="104" fill="none" stroke="#0b3524" stroke-width="3"/>
+    </g>
+
+    <g id="gardeners-frieze">
+      <rect x="664" y="62" width="356" height="86" rx="12" fill="#20312b" stroke="url(#brass)" stroke-width="4"/>
+      <text x="842" y="88" text-anchor="middle" font-size="17" letter-spacing="3" fill="#f6d488" font-weight="700">THE GARDENER'S ORDER</text>
+      <path d="M742 100 a20 20 0 1 0 14 34 a25 25 0 1 1 -14 -34Z" fill="#fde68a"/>
+      <path d="M842 98 C 820 116 820 134 842 142 C 864 134 864 116 842 98Z" fill="#34d399"/>
+      <path d="M842 104 L842 138" stroke="#065f46" stroke-width="3"/>
+      <polygon points="942,96 949,114 968,114 953,125 959,143 942,132 925,143 931,125 916,114 935,114" fill="#fbbf24"/>
+      <text x="842" y="146" text-anchor="middle" font-size="0" fill="#fff">moon leaf star</text>
+    </g>
+
+    <rect x="0" y="596" width="1280" height="124" fill="url(#stone-floor)"/>
+    <g stroke="#0d2018" stroke-width="3" opacity=".7">
+      <path d="M0 632 L1280 632"/><path d="M0 676 L1280 676"/>
+      <path d="M180 596 L90 720"/><path d="M430 596 L390 720"/><path d="M680 596 L680 720"/><path d="M930 596 L970 720"/><path d="M1150 596 L1240 720"/>
+    </g>
+    <ellipse cx="640" cy="612" rx="620" ry="26" fill="#bfe8d8" opacity=".10"/>
+
+    <g id="hanging-lanterns">
+      <line x1="150" y1="120" x2="150" y2="196" stroke="#0b3524" stroke-width="4"/>
+      <circle cx="150" cy="226" r="58" fill="url(#lantern-glow)"/>
+      <rect x="132" y="196" width="36" height="52" rx="8" fill="#3a2a12" stroke="url(#brass)" stroke-width="4"/>
+      <circle cx="150" cy="222" r="13" fill="#ffd98a"/>
+      <line x1="1010" y1="150" x2="1010" y2="196" stroke="#0b3524" stroke-width="4"/>
+      <circle cx="1010" cy="222" r="48" fill="url(#lantern-glow)"/>
+      <rect x="995" y="196" width="30" height="44" rx="7" fill="#3a2a12" stroke="url(#brass)" stroke-width="4"/>
+      <circle cx="1010" cy="218" r="10" fill="#ffd98a"/>
+    </g>
+
+    <g id="potting-bench">
+      <rect x="44" y="486" width="238" height="20" rx="5" fill="#6b4423" stroke="#3d2612" stroke-width="3"/>
+      <rect x="62" y="506" width="18" height="96" fill="#54351b"/><rect x="246" y="506" width="18" height="96" fill="#54351b"/>
+      <rect x="44" y="548" width="238" height="14" fill="#54351b"/>
+      <g id="oil-flask-on-bench">
+        <path d="M196 486 L196 452 L188 436 L212 436 L204 452 L204 486Z" fill="#b45309" stroke="#78350f" stroke-width="3"/>
+        <rect x="190" y="424" width="20" height="14" rx="3" fill="#92400e"/>
+        <ellipse cx="200" cy="466" rx="7" ry="12" fill="#fbbf24" opacity=".85"/>
+      </g>
+      <g id="vine-over-bench" fill="none" stroke="#166534" stroke-width="7" stroke-linecap="round">
+        <path d="M60 486 C 110 430 150 520 205 452 C 235 416 265 470 282 486"/>
+        <path d="M96 486 C 130 448 176 500 226 446"/>
+      </g>
+      <g fill="#22c55e"><ellipse cx="120" cy="458" rx="16" ry="8" transform="rotate(-30 120 458)"/><ellipse cx="232" cy="446" rx="16" ry="8" transform="rotate(24 232 446)"/><ellipse cx="176" cy="486" rx="15" ry="8" transform="rotate(-12 176 486)"/></g>
+      <g id="shears-on-hook">
+        <circle cx="308" cy="404" r="7" fill="url(#brass)"/>
+        <path d="M308 410 L288 462 M308 410 L330 462" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="286" cy="474" r="12" fill="none" stroke="#e11d48" stroke-width="6"/>
+        <circle cx="332" cy="474" r="12" fill="none" stroke="#e11d48" stroke-width="6"/>
+      </g>
+    </g>
+
+    <g id="bloom-sign">
+      <rect x="446" y="414" width="12" height="66" fill="#54351b"/>
+      <rect x="330" y="350" width="244" height="64" rx="9" fill="#7c4a21" stroke="#3d2612" stroke-width="4" transform="rotate(-2 452 382)"/>
+      <text x="452" y="377" text-anchor="middle" font-size="22" font-weight="800" fill="#fff7d6" transform="rotate(-2 452 382)">COUNT THE</text>
+      <text x="452" y="403" text-anchor="middle" font-size="22" font-weight="800" fill="#ffb3dd" transform="rotate(-2 452 382)">NIGHT-BLOOMS →</text>
+    </g>
+
+    <g id="plant-row">
+      <g id="plant-one">
+        <use href="#big-leaf" transform="translate(150 596) rotate(-24)"/><use href="#big-leaf" transform="translate(150 596)"/>
+        <use href="#big-leaf" transform="translate(150 596) rotate(24)"/>
+        <use href="#night-bloom" transform="translate(112 500)"/><use href="#night-bloom" transform="translate(150 462)"/>
+        <use href="#night-bloom" transform="translate(190 502)"/><use href="#night-bloom" transform="translate(150 536)"/>
+        <use href="#terracotta-pot" transform="translate(150 596)"/>
+      </g>
+      <g id="plant-two">
+        <use href="#big-leaf" transform="translate(360 596) rotate(-18)"/><use href="#big-leaf" transform="translate(360 596) rotate(16)"/>
+        <use href="#night-bloom" transform="translate(360 486)"/>
+        <use href="#terracotta-pot" transform="translate(360 596)"/>
+      </g>
+      <g id="plant-three">
+        <use href="#big-leaf" transform="translate(552 596) rotate(-28)"/><use href="#big-leaf" transform="translate(552 596) rotate(-9)"/>
+        <use href="#big-leaf" transform="translate(552 596) rotate(10)"/><use href="#big-leaf" transform="translate(552 596) rotate(28)"/>
+        <use href="#night-bloom" transform="translate(492 512)"/><use href="#night-bloom" transform="translate(520 466)"/>
+        <use href="#night-bloom" transform="translate(552 442)"/><use href="#night-bloom" transform="translate(586 466)"/>
+        <use href="#night-bloom" transform="translate(614 512)"/><use href="#night-bloom" transform="translate(524 534)"/>
+        <use href="#night-bloom" transform="translate(582 534)"/>
+        <use href="#terracotta-pot" transform="translate(552 596)"/>
+      </g>
+      <g id="plant-four">
+        <use href="#big-leaf" transform="translate(698 596) rotate(-20)"/><use href="#big-leaf" transform="translate(698 596)"/>
+        <use href="#big-leaf" transform="translate(698 596) rotate(20)"/>
+        <use href="#night-bloom" transform="translate(662 506)"/><use href="#night-bloom" transform="translate(698 468)"/>
+        <use href="#night-bloom" transform="translate(734 506)"/>
+        <use href="#terracotta-pot" transform="translate(698 596)"/>
+      </g>
+    </g>
+
+    <g id="keypad-cabinet">
+      <rect x="862" y="196" width="118" height="196" rx="14" fill="#26343c" stroke="url(#brass)" stroke-width="6"/>
+      <rect x="878" y="212" width="86" height="34" rx="6" fill="#07182b" stroke="#67e8f9" stroke-width="2"/>
+      <text id="cabinet-display" x="921" y="237" text-anchor="middle" font-size="22" font-family="monospace" fill="#67e8f9">····</text>
+      <g fill="#e2e8f0" stroke="#475569" stroke-width="2">
+        <circle cx="892" cy="272" r="13"/><circle cx="921" cy="272" r="13"/><circle cx="950" cy="272" r="13"/>
+        <circle cx="892" cy="304" r="13"/><circle cx="921" cy="304" r="13"/><circle cx="950" cy="304" r="13"/>
+        <circle cx="892" cy="336" r="13"/><circle cx="921" cy="336" r="13"/><circle cx="950" cy="336" r="13"/>
+        <circle cx="892" cy="366" r="11"/><circle cx="921" cy="366" r="11"/><circle cx="950" cy="366" r="11"/>
+      </g>
+      <g font-size="15" font-weight="800" fill="#1e293b" text-anchor="middle">
+        <text x="892" y="277">1</text><text x="921" y="277">2</text><text x="950" y="277">3</text>
+        <text x="892" y="309">4</text><text x="921" y="309">5</text><text x="950" y="309">6</text>
+        <text x="892" y="341">7</text><text x="921" y="341">8</text><text x="950" y="341">9</text>
+      </g>
+      <g id="lock-one-chip">
+        <rect x="826" y="150" width="190" height="38" rx="19" fill="#7f1d1d" stroke="#fecaca" stroke-width="3"/>
+        <text x="921" y="175" text-anchor="middle" font-size="19" font-weight="900" fill="#ffffff">🔒 LOCK 1 · KEYPAD</text>
+      </g>
+    </g>
+
+    <g id="moon-dial-pedestal">
+      <path d="M812 612 L848 612 L838 540 L822 540Z" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+      <circle cx="830" cy="472" r="76" fill="#1c2b33" stroke="url(#brass)" stroke-width="9"/>
+      <circle cx="830" cy="472" r="56" fill="none" stroke="#f6d488" stroke-width="3" stroke-dasharray="6 8"/>
+      <g id="dial-wheel-spokes" stroke="url(#brass)" stroke-width="9" stroke-linecap="round">
+        <line x1="830" y1="472" x2="830" y2="406"/><line x1="830" y1="472" x2="887" y2="505"/><line x1="830" y1="472" x2="773" y2="505"/>
+      </g>
+      <circle cx="830" cy="472" r="17" fill="url(#brass)" stroke="#713f12" stroke-width="3"/>
+      <path d="M830 396 a15 15 0 1 0 10 25 a18 18 0 1 1 -10 -25Z" fill="#fde68a"/>
+      <g font-size="24" fill="#fde68a" text-anchor="middle" font-weight="700"><text x="830" y="420">☾</text><text x="888" y="480">★</text><text x="830" y="538">☀</text><text x="772" y="480">♧</text></g>
+      <g id="lock-two-chip">
+        <rect x="596" y="328" width="238" height="38" rx="19" fill="#7f1d1d" stroke="#fecaca" stroke-width="3"/>
+        <text x="715" y="353" text-anchor="middle" font-size="19" font-weight="900" fill="#ffffff">🔒 LOCK 2 · MOON DIAL</text>
+      </g>
+    </g>
+
+    <g id="iron-door">
+      <path id="door-dawn" d="M1032 640 L1032 268 Q1032 168 1132 168 Q1232 168 1232 268 L1232 640Z" fill="url(#dawn)" opacity="0"/>
+      <path id="door-leaf" d="M1032 640 L1032 268 Q1032 168 1132 168 Q1232 168 1232 268 L1232 640Z" fill="url(#iron-door)" stroke="url(#brass)" stroke-width="9"/>
+      <path d="M1062 610 L1062 282 Q1062 198 1132 198 Q1202 198 1202 282 L1202 610Z" fill="none" stroke="#16222a" stroke-width="6"/>
+      <line x1="1132" y1="198" x2="1132" y2="610" stroke="#16222a" stroke-width="6"/>
+      <g fill="url(#brass)"><circle cx="1062" cy="300" r="7"/><circle cx="1062" cy="430" r="7"/><circle cx="1062" cy="560" r="7"/><circle cx="1202" cy="300" r="7"/><circle cx="1202" cy="430" r="7"/><circle cx="1202" cy="560" r="7"/></g>
+      <rect id="door-bolt-top" x="1018" y="330" width="228" height="24" rx="8" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+      <rect id="door-bolt-bottom" x="1018" y="500" width="228" height="24" rx="8" fill="#64748b" stroke="#1e293b" stroke-width="3"/>
+      <g id="final-lock-plate">
+        <circle cx="1132" cy="430" r="46" fill="#26343c" stroke="url(#brass)" stroke-width="7"/>
+        <circle cx="1132" cy="418" r="13" fill="#0b1220"/>
+        <path d="M1124 424 L1140 424 L1137 452 L1127 452Z" fill="#0b1220"/>
+      </g>
+      <g id="lock-three-chip">
+        <rect x="1008" y="546" width="248" height="38" rx="19" fill="#7f1d1d" stroke="#fecaca" stroke-width="3"/>
+        <text x="1132" y="571" text-anchor="middle" font-size="19" font-weight="900" fill="#ffffff">🔒 LOCK 3 · FINAL BOLT</text>
+      </g>
+    </g>
+
+    <g id="fireflies" fill="#fef08a">
+      <circle class="firefly" cx="240" cy="380" r="4"/><circle class="firefly" cx="640" cy="330" r="3.4"/>
+      <circle class="firefly" cx="780" cy="250" r="4"/><circle class="firefly" cx="470" cy="560" r="3.2"/>
+      <circle class="firefly" cx="960" cy="560" r="3.6"/>
+    </g>
+
+    <g id="hotspots" fill="#ffffff" fill-opacity="0">
+      <rect class="hotspot" data-action="plants" x="84" y="420" width="700" height="252" rx="24"><title>Night-blooming plants</title></rect>
+      <rect class="hotspot" data-action="frieze" x="664" y="62" width="356" height="86" rx="12"><title>Gardener's frieze</title></rect>
+      <rect class="hotspot" data-action="bench" x="36" y="408" width="310" height="202" rx="18"><title>Potting bench</title></rect>
+      <rect class="hotspot" data-action="keypad" x="846" y="188" width="150" height="258" rx="16"><title>Lock 1 keypad cabinet</title></rect>
+      <rect class="hotspot" data-action="dial" x="742" y="386" width="176" height="276" rx="24"><title>Lock 2 moon dial</title></rect>
+      <rect class="hotspot" data-action="door" x="1018" y="158" width="228" height="542" rx="30"><title>Lock 3 final bolt door</title></rect>
+    </g>
+    <text id="hotspot-label" x="640" y="112" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff" opacity="0"></text>
+  </svg>
+
+  <header id="top-bar">
+    <div id="game-title">🌿 THE GLASSHOUSE AT MIDNIGHT</div>
+    <div id="run-stats"><span id="timer">⏱ 00:00</span><span id="move-counter">Moves 0</span></div>
+    <nav id="top-buttons">
+      <button id="hint-button" type="button">💡 Hint <kbd>H</kbd></button>
+      <button id="sound-button" type="button">🔊 Sound <kbd>M</kbd></button>
+      <button id="restart-button" type="button">↻ Restart <kbd>R</kbd></button>
+    </nav>
+  </header>
+
+  <section id="objective-tracker" aria-label="Objective tracker">
+    <h2>🎯 ESCAPE — OPEN 3 LOCKS</h2>
+    <ol>
+      <li id="objective-one">🔒 <b>Lock 1</b> Keypad cabinet</li>
+      <li id="objective-two">🔒 <b>Lock 2</b> Moon dial</li>
+      <li id="objective-three">🔒 <b>Lock 3</b> Final bolt — oil, key, crank</li>
+    </ol>
+  </section>
+
+  <div id="message-toast" role="status">Midnight. The glasshouse door has locked itself — three locks between you and dawn.</div>
+
+  <section id="inventory-bar" aria-label="Inventory">
+    <span id="inventory-label">🎒 INVENTORY</span>
+    <div id="inventory-slots"></div>
+    <span id="inventory-help">Click an item to select · click another to combine · click a lock to use</span>
+  </section>
+
+  <section id="keypad-panel" class="panel" hidden aria-label="Lock 1 keypad">
+    <h2>🔒 LOCK 1 — KEYPAD CABINET</h2>
+    <p class="panel-clue">Four digits. The room itself is counting something…</p>
+    <div id="keypad-display">· · · ·</div>
+    <div id="keypad-keys"></div>
+    <button class="panel-close" data-close="keypad-panel" type="button">Step back (Esc)</button>
+  </section>
+
+  <section id="dial-panel" class="panel" hidden aria-label="Lock 2 moon dial">
+    <h2>🔒 LOCK 2 — MOON DIAL</h2>
+    <p class="panel-clue">Three rings. The gardener carved their order in stone. Click a ring, or use ← → and ↑ ↓.</p>
+    <div id="dial-rings"></div>
+    <div id="dial-readout"></div>
+    <button id="dial-try-button" type="button">⚙️ Turn the mechanism</button>
+    <button class="panel-close" data-close="dial-panel" type="button">Step back (Esc)</button>
+  </section>
+
+  <section id="examine-panel" class="panel" hidden aria-label="Examine">
+    <h2 id="examine-title">Examine</h2>
+    <p id="examine-text"></p>
+    <button class="panel-close" data-close="examine-panel" type="button">Close (Esc)</button>
+  </section>
+
+  <section id="win-panel" class="panel" hidden aria-label="You escaped">
+    <h2>🌅 YOU ESCAPED AT DAWN</h2>
+    <div id="win-stars">★★★</div>
+    <p id="win-summary"></p>
+    <button id="win-restart-button" type="button">↻ Play again (R)</button>
+  </section>
+</main>
+<script src="src/puzzle-chain.js"></script>
+<script src="src/inventory.js"></script>
+<script src="src/sound-design.js"></script>
+<script src="src/hints-and-timer.js"></script>
+<script src="src/keypad-and-dial.js"></script>
+<script src="src/room-scene.js"></script>
+<script src="src/save-and-restart.js"></script>
+<script src="src/staged-screenshots.js"></script>
+</body>
+</html>
